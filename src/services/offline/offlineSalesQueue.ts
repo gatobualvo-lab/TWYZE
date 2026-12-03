@@ -10,17 +10,10 @@ export { isNetworkError };
 
 const STORAGE_KEY = 'trackwyze_offline_sales_queue';
 
-export interface DecrementTarget {
-  productName: string;
-  quantity: number;
-}
-
 export interface QueuedSaleRecord {
   saleId: string;
   saleData: Record<string, unknown>;
   saleItemsData: Record<string, unknown>[];
-  decrementTargets: DecrementTarget[];
-  decrementedProductNames: string[];
   queuedAt: string;
 }
 
@@ -44,23 +37,12 @@ export function listQueuedSales(): QueuedSaleRecord[] {
   return readQueue();
 }
 
-export function enqueueSale(record: Omit<QueuedSaleRecord, 'decrementedProductNames' | 'queuedAt'>): void {
+export function enqueueSale(record: Omit<QueuedSaleRecord, 'queuedAt'>): void {
   const queue = readQueue();
-  queue.push({ ...record, decrementedProductNames: [], queuedAt: new Date().toISOString() });
+  queue.push({ ...record, queuedAt: new Date().toISOString() });
   writeQueue(queue);
 }
 
 export function removeQueuedSale(saleId: string): void {
   writeQueue(readQueue().filter(r => r.saleId !== saleId));
-}
-
-/** Persists that a product's inventory decrement has already been applied for this queued sale, so a later replay (even after an app restart) doesn't double-decrement it. */
-export function markProductDecremented(saleId: string, productName: string): void {
-  const queue = readQueue();
-  const record = queue.find(r => r.saleId === saleId);
-  if (!record) return;
-  if (!record.decrementedProductNames.includes(productName)) {
-    record.decrementedProductNames.push(productName);
-    writeQueue(queue);
-  }
 }

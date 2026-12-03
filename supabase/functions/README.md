@@ -81,6 +81,29 @@ Secrets (Edge Functions → Secrets), none of them ever in `.env` or the app:
 Until these are set, `stk-push` answers `MPESA_NOT_CONFIGURED` and the app falls back to the existing
 Flutterwave M-Pesa checkout.
 
+## Ecommerce order sync (`store-order-ingest`)
+
+Lets a business connect an external store so orders placed there become TrackWyze sales
+automatically. Foundation only so far (migration `20261203090000_store_connections_foundation.sql`):
+the `store_connections`/`store_connection_secrets`/`external_orders` tables and one
+Postgres function, `ingest_external_order()`, that does the actual sale creation —
+see that migration's header comment for why it needs to impersonate the business owner
+via `set_config('request.jwt.claims', ...)` before inserting.
+
+- **`store-order-ingest`** (public, deploy with **Verify JWT off**): `/store-order-ingest/{connection_id}`.
+  Currently only the `'generic'` platform is wired up, authenticated via a `?key=` query
+  param checked against that connection's own `store_connection_secrets.api_key`. This
+  one path already covers "any platform that can send a webhook" — including Zapier's
+  "Webhooks by Zapier" action for Wix/Squarespace/etc. — with no platform-specific code.
+  WooCommerce (`X-WC-Webhook-Signature`) and Shopify (`X-Shopify-Hmac-Sha256`) signature
+  verification, plus their one-click OAuth connect flows, land in later commits.
+- Dedup: a redelivered webhook with the same `external_order_id` for the same connection
+  hits a unique-constraint claim inside `ingest_external_order()` and no-ops instead of
+  creating a second sale.
+- An order whose line-item SKU doesn't match any `inventory_items.sku`/`barcode` is left
+  as `external_orders.status = 'needs_review'` rather than guessed at — no sale is
+  created until a human resolves it (reconciliation UI not built yet).
+
 ## Plans (Free, Starter, Business)
 
 The first month is free with every feature. After that there are three permanent tiers: **Free**

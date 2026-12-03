@@ -4,7 +4,6 @@ import { supabase } from '../utils/supabase';
 import {
   listQueuedSales,
   removeQueuedSale,
-  markProductDecremented,
   isNetworkError,
   type QueuedSaleRecord,
 } from '../services/offline/offlineSalesQueue';
@@ -13,8 +12,9 @@ import {
  * `.upsert()` on both tables, keyed on the client-generated ids assembled
  * before the sale ever went offline — safe to retry even after a partial
  * previous attempt (e.g. the sale row landed but the app closed before
- * sale_items did). The inventory decrement is the one non-idempotent step,
- * so it's replayed per-product and marked done individually as it succeeds.
+ * sale_items did). Inventory stock decrements automatically via the
+ * sale_items_decrement_inventory_trg trigger on that insert, so there's
+ * nothing left for this replay to do once both upserts land.
  */
 async function replayOne(record: QueuedSaleRecord): Promise<boolean> {
   const { error: saleError } = await supabase.from('sales').upsert(record.saleData as never);
@@ -31,19 +31,6 @@ async function replayOne(record: QueuedSaleRecord): Promise<boolean> {
       console.error('Failed to sync offline sale items (non-network error), leaving queued for manual review:', itemsError);
     }
     return false;
-  }
-
-  for (const target of record.decrementTargets) {
-    if (record.decrementedProductNames.includes(target.productName)) continue;
-    const { error } = await supabase.rpc('decrement_inventory_stock', {
-      p_product_name: target.productName,
-      p_quantity: target.quantity,
-    });
-    if (!error) {
-      markProductDecremented(record.saleId, target.productName);
-    } else {
-      console.error('Error decrementing inventory during offline sync for', target.productName, error);
-    }
   }
 
   removeQueuedSale(record.saleId);

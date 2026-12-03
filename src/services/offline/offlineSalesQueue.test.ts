@@ -3,7 +3,6 @@ import {
   enqueueSale,
   listQueuedSales,
   removeQueuedSale,
-  markProductDecremented,
   isNetworkError,
 } from './offlineSalesQueue';
 
@@ -13,7 +12,6 @@ const baseRecord = {
   saleId: 'sale-1',
   saleData: { id: 'sale-1', product_name: 'Widget' },
   saleItemsData: [{ id: 'item-1', sale_id: 'sale-1', product_name: 'Widget' }],
-  decrementTargets: [{ productName: 'Widget', quantity: 3 }],
 };
 
 beforeEach(() => {
@@ -21,12 +19,12 @@ beforeEach(() => {
 });
 
 describe('enqueueSale / listQueuedSales', () => {
-  it('round-trips a queued sale with an empty decrementedProductNames list', () => {
+  it('round-trips a queued sale', () => {
     enqueueSale(baseRecord);
 
     const queue = listQueuedSales();
     expect(queue).toHaveLength(1);
-    expect(queue[0]).toMatchObject({ saleId: 'sale-1', decrementedProductNames: [] });
+    expect(queue[0]).toMatchObject({ saleId: 'sale-1' });
     expect(typeof queue[0].queuedAt).toBe('string');
   });
 
@@ -35,31 +33,6 @@ describe('enqueueSale / listQueuedSales', () => {
     enqueueSale({ ...baseRecord, saleId: 'sale-2' });
 
     expect(listQueuedSales().map(r => r.saleId)).toEqual(['sale-1', 'sale-2']);
-  });
-});
-
-describe('markProductDecremented', () => {
-  it('persists so a second read excludes the already-decremented product', () => {
-    enqueueSale(baseRecord);
-    markProductDecremented('sale-1', 'Widget');
-
-    const [record] = listQueuedSales();
-    expect(record.decrementedProductNames).toEqual(['Widget']);
-  });
-
-  it('does not add duplicate entries when called twice for the same product', () => {
-    enqueueSale(baseRecord);
-    markProductDecremented('sale-1', 'Widget');
-    markProductDecremented('sale-1', 'Widget');
-
-    expect(listQueuedSales()[0].decrementedProductNames).toEqual(['Widget']);
-  });
-
-  it('is a no-op for a sale id that is not queued', () => {
-    enqueueSale(baseRecord);
-    markProductDecremented('does-not-exist', 'Widget');
-
-    expect(listQueuedSales()[0].decrementedProductNames).toEqual([]);
   });
 });
 

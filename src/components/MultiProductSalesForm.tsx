@@ -397,50 +397,25 @@ const MultiProductSalesForm: React.FC = () => {
         staff_name: product.staffName || null,
       }));
 
-      // The decrement targets travel with the queued record if this sale
-      // ends up offline, so the replay can apply them later, exactly once
-      // each, without needing this component involved. Service items have
-      // no inventory to decrement.
-      const decrementTargets = validProducts
-        .filter(product => product.itemType !== 'service')
-        .map(product => ({
-          productName: product.product.trim(),
-          quantity: product.quantity,
-        }));
-
       let offlineQueued = false;
       const { error: saleError } = await supabase.from('sales').insert(saleData);
       if (saleError) {
         if (!isNetworkError(saleError)) throw saleError;
-        enqueueSale({ saleId, saleData, saleItemsData, decrementTargets });
+        enqueueSale({ saleId, saleData, saleItemsData });
         offlineQueued = true;
       }
 
       if (!offlineQueued) {
+        // Inventory for goods items decrements automatically via the
+        // sale_items_decrement_inventory_trg trigger on this insert —
+        // nothing further to do here.
         const { error: itemsError } = await supabase.from('sale_items').insert(saleItemsData);
         if (itemsError) {
           if (!isNetworkError(itemsError)) throw itemsError;
           // The sales row already landed above — upsert-based replay will
           // re-send it harmlessly and add the still-missing sale_items.
-          enqueueSale({ saleId, saleData, saleItemsData, decrementTargets });
+          enqueueSale({ saleId, saleData, saleItemsData });
           offlineQueued = true;
-        }
-      }
-
-      if (!offlineQueued) {
-        // Auto-decrement inventory for each sold product (goods only —
-        // decrementTargets already excludes service items). Uses an atomic
-        // server-side RPC (see migration 20260805120000) rather than a
-        // client-side read-then-write, which raced under concurrent sales
-        // of the same product.
-        for (const target of decrementTargets) {
-          const { error: decrementError } = await supabase.rpc('decrement_inventory_stock', {
-            p_product_name: target.productName,
-            p_quantity: target.quantity,
-          });
-          if (decrementError) {
-            console.error('Error decrementing inventory for', target.productName, decrementError);
-          }
         }
       }
 
