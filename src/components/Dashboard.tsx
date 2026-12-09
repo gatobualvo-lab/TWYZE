@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { BarChart3, Plus, Menu, X, Target, TrendingUp, Download, Zap, LogOut, Users, History, Settings, User, User as UserIcon, Package, BookOpen, Layers, Calendar, TrendingDown, Wallet, Truck, ChevronLeft, ChevronRight, Receipt, ChevronDown, ShoppingCart, FileText, Percent, Lightbulb, Sparkles, Trophy, Bell, UserCog, Repeat, HelpCircle, Briefcase, RefreshCw, Lock, ListChecks, CalendarCheck, Landmark, PartyPopper } from 'lucide-react';
+import { BarChart3, Plus, Menu, X, Target, TrendingUp, Download, Zap, LogOut, Users, History, Settings, User, User as UserIcon, Package, BookOpen, Layers, Calendar, TrendingDown, Wallet, Truck, ChevronLeft, ChevronRight, Receipt, ChevronDown, ShoppingCart, FileText, Percent, Lightbulb, Sparkles, Trophy, Bell, UserCog, Repeat, HelpCircle, Briefcase, RefreshCw, Lock, ListChecks, CalendarCheck, Landmark, PartyPopper, Plug } from 'lucide-react';
 import { CSSTransition } from 'react-transition-group';
 import { supabase, refreshSession } from '../utils/supabase';
 import { DownloadModal } from './DownloadModal';
@@ -25,6 +25,7 @@ import ProjectsPage from './projects/ProjectsPage';
 import EventsPage from './events/EventsPage';
 import { runDueRecurringInvoices } from '../services/documents/recurringInvoiceService';
 import DropdownManagement from './DropdownManagement';
+import IntegrationsSettings from './integrations/IntegrationsSettings';
 import AccountSettings from './AccountSettings';
 import PaymentManagement from '../pages/PaymentManagement';
 import ClientManagement from './ClientManagement';
@@ -214,6 +215,7 @@ const NAV_ITEMS: NavTopItem[] = [
       { id: 'notifications', label: 'Notification Center', icon: Bell },
       { id: 'dropdown-management', label: 'Dropdown Management', icon: Settings },
       { id: 'team', label: 'Team', icon: UserCog },
+      { id: 'integrations', label: 'Integrations', icon: Plug },
     ],
   },
 ];
@@ -836,16 +838,16 @@ const Dashboard: React.FC<DashboardProps> = ({ activeTab: initialActiveTab }) =>
         style={isMobileView ? { paddingTop: 'calc(env(safe-area-inset-top, 0px) + 4.5rem)' } : undefined}
       >
         {/* User Profile Bar */}
-        <div className="relative z-20 bg-white/75 backdrop-blur-xl rounded-2xl shadow-sm border border-white/60 ring-1 ring-gray-200/60 p-4 mb-6 flex justify-between items-center">
-          <div key={activeTab} className="animate-slide-up">
+        <div className="relative z-20 bg-white/75 backdrop-blur-xl rounded-2xl shadow-sm border border-white/60 ring-1 ring-gray-200/60 p-4 mb-6 flex flex-wrap justify-between items-center gap-y-2">
+          <div key={activeTab} className="animate-slide-up min-w-0">
             <h1 className="text-xl md:text-2xl font-extrabold text-gray-900 tracking-tight">
               {navTitles[activeTab] ?? ''}
             </h1>
-            <p className="text-gray-500 text-sm mt-0.5">
+            <p className="text-gray-500 text-sm mt-0.5 truncate">
               {user?.profile?.full_name || user?.email || 'Welcome back!'}
             </p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0">
             {(() => {
               const left = daysLeft(entitlements);
               const daysLabel = left !== null ? `${left} day${left === 1 ? '' : 's'} left` : null;
@@ -972,6 +974,7 @@ const Dashboard: React.FC<DashboardProps> = ({ activeTab: initialActiveTab }) =>
           <TabSlot id="delivery-payments" activeTab={activeTab} visitedTabs={visitedTabs}><TabGate id="delivery-payments"><DeliveryPayments /></TabGate></TabSlot>
           <TabSlot id="vendor-transactions" activeTab={activeTab} visitedTabs={visitedTabs}><TabGate id="vendor-transactions"><VendorTransactions /></TabGate></TabSlot>
           <TabSlot id="dropdown-management" activeTab={activeTab} visitedTabs={visitedTabs}><DropdownManagement /></TabSlot>
+          <TabSlot id="integrations" activeTab={activeTab} visitedTabs={visitedTabs}><IntegrationsSettings /></TabSlot>
           <TabSlot id="account" activeTab={activeTab} visitedTabs={visitedTabs}><AccountSettings /></TabSlot>
           <TabSlot id="payment-management" activeTab={activeTab} visitedTabs={visitedTabs}><PaymentManagement /></TabSlot>
           <TabSlot id="admin" activeTab={activeTab} visitedTabs={visitedTabs}><AdminPanel /></TabSlot>

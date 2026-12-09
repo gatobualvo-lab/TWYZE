@@ -1,7 +1,7 @@
 import Spinner from './ui/Spinner';
 import { getAccountCurrency } from '../utils/accountCurrency';
 import React, { useState, useEffect } from 'react';
-import { DollarSign, Calendar, Save, Receipt, ScanLine } from 'lucide-react';
+import { DollarSign, Calendar, Save, Receipt, ScanLine, Camera, Image as ImageIcon } from 'lucide-react';
 import { supabase } from '../utils/supabase';
 import toast from 'react-hot-toast';
 import { toNum, parseInput, NumericInput } from '../utils/numberInput';
@@ -319,15 +319,22 @@ const GeneralExpenseForm: React.FC = () => {
 
         <form ref={formRef} onSubmit={handleSubmit} className="space-y-6" noValidate>
           {/* Scan receipt */}
-          <label className={`flex items-center justify-between gap-3 p-4 rounded-lg border-2 border-dashed border-orange-300 bg-orange-50 cursor-pointer hover:bg-orange-100 transition ${isScanning ? 'opacity-70 pointer-events-none' : ''}`}>
-            <span className="flex items-center gap-3">
+          <div className={`rounded-lg border-2 border-dashed border-orange-300 bg-orange-50 p-4 ${isScanning ? 'opacity-70 pointer-events-none' : ''}`}>
+            <span className="mb-3 flex items-center gap-3">
               <ScanLine className="w-6 h-6 text-orange-600" />
-              <span>
-                <span className="block text-sm font-semibold text-gray-800">{isScanning ? 'Reading receipt...' : 'Scan a receipt'}</span>
-              </span>
+              <span className="text-sm font-semibold text-gray-800">{isScanning ? 'Reading receipt...' : 'Scan a receipt'}</span>
             </span>
-            <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handleScanReceipt} disabled={isScanning} />
-          </label>
+            <div className="flex gap-2">
+              <label className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-orange-600 px-3 py-2 text-sm font-medium text-white cursor-pointer hover:bg-orange-700 transition">
+                <Camera className="w-4 h-4" /> Take photo
+                <input type="file" accept="image/png,image/jpeg,image/webp" capture="environment" className="hidden" onChange={handleScanReceipt} disabled={isScanning} />
+              </label>
+              <label className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-orange-300 bg-white px-3 py-2 text-sm font-medium text-orange-700 cursor-pointer hover:bg-orange-100 transition">
+                <ImageIcon className="w-4 h-4" /> Choose from gallery
+                <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handleScanReceipt} disabled={isScanning} />
+              </label>
+            </div>
+          </div>
 
           {/* Itemized receipt: offer to split into separate expenses instead of one combined row */}
           {scannedItems.length > 0 && (

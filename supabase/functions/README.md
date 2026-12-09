@@ -81,28 +81,53 @@ Secrets (Edge Functions → Secrets), none of them ever in `.env` or the app:
 Until these are set, `stk-push` answers `MPESA_NOT_CONFIGURED` and the app falls back to the existing
 Flutterwave M-Pesa checkout.
 
-## Ecommerce order sync (`store-order-ingest`)
+## Ecommerce order sync (`store-order-ingest` + connect flows)
 
 Lets a business connect an external store so orders placed there become TrackWyze sales
-automatically. Foundation only so far (migration `20261203090000_store_connections_foundation.sql`):
-the `store_connections`/`store_connection_secrets`/`external_orders` tables and one
-Postgres function, `ingest_external_order()`, that does the actual sale creation —
-see that migration's header comment for why it needs to impersonate the business owner
-via `set_config('request.jwt.claims', ...)` before inserting.
+automatically. Foundation: the `store_connections`/`store_connection_secrets`/`external_orders`
+tables and one Postgres function, `ingest_external_order()`, that does the actual sale
+creation — see `20261203090000_store_connections_foundation.sql`'s header comment for why
+it needs to impersonate the business owner via `set_config('request.jwt.claims', ...)`
+before inserting.
 
 - **`store-order-ingest`** (public, deploy with **Verify JWT off**): `/store-order-ingest/{connection_id}`.
-  Currently only the `'generic'` platform is wired up, authenticated via a `?key=` query
-  param checked against that connection's own `store_connection_secrets.api_key`. This
-  one path already covers "any platform that can send a webhook" — including Zapier's
-  "Webhooks by Zapier" action for Wix/Squarespace/etc. — with no platform-specific code.
-  WooCommerce (`X-WC-Webhook-Signature`) and Shopify (`X-Shopify-Hmac-Sha256`) signature
-  verification, plus their one-click OAuth connect flows, land in later commits.
+  Two platforms wired up today:
+  - `'generic'` — authenticated via a `?key=` query param checked against that connection's
+    own `store_connection_secrets.api_key`. This one path already covers "any platform that
+    can send a webhook" — including Zapier's "Webhooks by Zapier" action for
+    Wix/Squarespace/etc. — with no platform-specific code.
+  - `'woocommerce'` — authenticated via WooCommerce's own `X-WC-Webhook-Signature` HMAC
+    header, checked against `store_connection_secrets.woocommerce_webhook_secret`. The
+    webhook itself is registered automatically by `woocommerce-callback` once the merchant
+    approves the connection — nothing manual on their side.
+  - Shopify (`X-Shopify-Hmac-Sha256`) signature verification, plus its OAuth connect flow,
+    is the one platform still not built — it needs a Shopify Partner account that hasn't
+    been set up yet.
+- **`store-connect-generic`** (JWT-authenticated): creates a `'generic'` connection and
+  mints its API key — connected the instant it's created, no remote verification needed.
+- **`store-connect-woocommerce`** (JWT-authenticated): starts WooCommerce's own no-code
+  `/wc-auth/v1/authorize` handoff — creates a `'pending'` connection and returns the URL
+  the frontend sends the merchant's browser to, on their own store.
+- **`woocommerce-callback`** (public, **Verify JWT off**): where WooCommerce posts the
+  approved `consumer_key`/`consumer_secret` back. Never trusted on its own — re-verified
+  by calling `{store_url}/wp-json/wc/v3/system_status` with the posted keys before the
+  connection is flipped to `'connected'`, matching the same rule every payment webhook in
+  this codebase follows. On success, also registers the order webhook on the store via
+  `POST /wp-json/wc/v3/webhooks`, so the merchant does nothing further.
+- **`store-disconnect`** (JWT-authenticated): best-effort removes the registered
+  WooCommerce webhook remotely, then deletes the connection (cascades its secrets) as the
+  caller — RLS alone decides whether they're allowed to.
 - Dedup: a redelivered webhook with the same `external_order_id` for the same connection
   hits a unique-constraint claim inside `ingest_external_order()` and no-ops instead of
   creating a second sale.
 - An order whose line-item SKU doesn't match any `inventory_items.sku`/`barcode` is left
-  as `external_orders.status = 'needs_review'` rather than guessed at — no sale is
-  created until a human resolves it (reconciliation UI not built yet).
+  as `external_orders.status = 'needs_review'` rather than guessed at — no sale is created
+  until a human resolves it in the Integrations settings page's reconciliation list
+  (`src/components/integrations/OrderReconciliation.tsx`), which maps each unmatched line
+  to a real product and creates the sale directly as the signed-in owner.
+- A CSV import tool (`src/components/integrations/CsvOrderImport.tsx`) covers platforms
+  with no webhook support at all — a human reviews the parsed rows before anything is
+  created, so mismatches are fixed inline rather than needing `needs_review`.
 
 ## Plans (Free, Starter, Business)
 

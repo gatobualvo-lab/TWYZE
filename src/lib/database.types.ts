@@ -1407,6 +1407,7 @@ export type Database = {
         Row: {
           amount_owed_to_vendor: number | null
           buying_price: number | null
+          channel: string
           client_name: string | null
           created_at: string | null
           customer_id: string | null
@@ -1433,6 +1434,7 @@ export type Database = {
           seller: string | null
           seller_name: string | null
           selling_price: number | null
+          store_connection_id: string | null
           tax_type: string | null
           total_amount: number | null
           turnover_tax_amount: number | null
@@ -1443,6 +1445,7 @@ export type Database = {
         Insert: {
           amount_owed_to_vendor?: number | null
           buying_price?: number | null
+          channel?: string
           client_name?: string | null
           created_at?: string | null
           customer_id?: string | null
@@ -1469,6 +1472,7 @@ export type Database = {
           seller?: string | null
           seller_name?: string | null
           selling_price?: number | null
+          store_connection_id?: string | null
           tax_type?: string | null
           total_amount?: number | null
           turnover_tax_amount?: number | null
@@ -1479,6 +1483,7 @@ export type Database = {
         Update: {
           amount_owed_to_vendor?: number | null
           buying_price?: number | null
+          channel?: string
           client_name?: string | null
           created_at?: string | null
           customer_id?: string | null
@@ -1505,6 +1510,7 @@ export type Database = {
           seller?: string | null
           seller_name?: string | null
           selling_price?: number | null
+          store_connection_id?: string | null
           tax_type?: string | null
           total_amount?: number | null
           turnover_tax_amount?: number | null
@@ -1871,6 +1877,146 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      store_connections: {
+        Row: {
+          created_at: string
+          entered_by: string | null
+          id: string
+          last_error: string | null
+          last_order_at: string | null
+          platform: string
+          status: string
+          store_name: string | null
+          store_url: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          entered_by?: string | null
+          id?: string
+          last_error?: string | null
+          last_order_at?: string | null
+          platform: string
+          status?: string
+          store_name?: string | null
+          store_url?: string | null
+          updated_at?: string
+          // Always overwritten by trg_stamp_business_owner_store_connections
+          // before the NOT NULL check runs -- callers never supply it.
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          entered_by?: string | null
+          id?: string
+          last_error?: string | null
+          last_order_at?: string | null
+          platform?: string
+          status?: string
+          store_name?: string | null
+          store_url?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      external_orders: {
+        Row: {
+          connection_id: string
+          created_at: string
+          error_message: string | null
+          external_order_id: string
+          id: string
+          raw_payload: Json | null
+          sale_id: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          connection_id: string
+          created_at?: string
+          error_message?: string | null
+          external_order_id: string
+          id?: string
+          raw_payload?: Json | null
+          sale_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          connection_id?: string
+          created_at?: string
+          error_message?: string | null
+          external_order_id?: string
+          id?: string
+          raw_payload?: Json | null
+          sale_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "external_orders_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "store_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "external_orders_sale_id_fkey"
+            columns: ["sale_id"]
+            isOneToOne: false
+            referencedRelation: "sales"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_restocks: {
+        Row: {
+          cost_price: number | null
+          created_at: string
+          entered_by: string | null
+          id: string
+          inventory_item_id: string
+          new_stock: number
+          previous_stock: number
+          quantity: number
+          user_id: string
+        }
+        Insert: {
+          cost_price?: number | null
+          created_at?: string
+          entered_by?: string | null
+          id?: string
+          inventory_item_id: string
+          new_stock: number
+          previous_stock: number
+          quantity: number
+          // Always overwritten by trg_stamp_business_owner_inventory_restocks
+          user_id?: string
+        }
+        Update: {
+          cost_price?: number | null
+          created_at?: string
+          entered_by?: string | null
+          id?: string
+          inventory_item_id?: string
+          new_stock?: number
+          previous_stock?: number
+          quantity?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_restocks_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

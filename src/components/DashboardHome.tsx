@@ -563,7 +563,7 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ userName, onNavigate, bus
                 </div>
                 <div className="min-w-0">
                   <p className={`text-xs font-medium ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>{kpi.label}</p>
-                  <p className={`font-display text-lg font-extrabold truncate tabular-nums ${isDark ? 'text-white' : 'text-gray-900'}`}><CountUp value={kpi.value} format={formatKES} /></p>
+                  <p className={`font-display text-base sm:text-lg font-extrabold tabular-nums break-words ${isDark ? 'text-white' : 'text-gray-900'}`}><CountUp value={kpi.value} format={formatKES} /></p>
                   {kpi.sub && (
                     <p className={`text-xs mt-0.5 truncate ${
                       kpi.subTone === 'good' ? 'text-green-600' : kpi.subTone === 'bad' ? 'text-red-500' : isDark ? 'text-gray-500' : 'text-gray-400'

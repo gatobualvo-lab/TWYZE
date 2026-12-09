@@ -18,6 +18,7 @@ const PrivacyPolicy = lazy(() => import('./components/legal/PrivacyPolicy'));
 const RefundPolicy = lazy(() => import('./components/legal/RefundPolicy'));
 const HelpCenter = lazy(() => import('./components/help/HelpCenter'));
 const UnsubscribePage = lazy(() => import('./components/UnsubscribePage'));
+const IntegrationCallbackPage = lazy(() => import('./pages/IntegrationCallbackPage'));
 
 const LazyFallback = () => <LoadingScreen variant="splash" />;
 
@@ -194,6 +195,14 @@ const App = () => {
             <Route
               path="/payment-management"
               element={session ? <Dashboard activeTab="payment-management" /> : <Navigate to="/login" replace />}
+            />
+            <Route
+              path="/integrations"
+              element={session ? <Dashboard activeTab="integrations" /> : <Navigate to="/login" replace />}
+            />
+            <Route
+              path="/integrations/callback/:connectionId"
+              element={<IntegrationCallbackPage />}
             />
             <Route
               path="/*"

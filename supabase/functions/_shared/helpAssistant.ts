@@ -57,6 +57,7 @@ export const HELP_PAGES: HelpPage[] = [
   { id: 'data-export', label: 'Data Export', what: 'Download your data as files.', tier: 'business' },
   { id: 'dropdown-management', label: 'Dropdown Management', what: 'Edit the choices that appear in dropdown lists.' },
   { id: 'team', label: 'Team', what: 'Invite staff with limited permissions (up to 5 users in total).', tier: 'business' },
+  { id: 'integrations', label: 'Integrations', what: 'Connect WooCommerce, or any other website, so new orders become sales automatically. Also import orders from a CSV file.' },
   { id: 'account', label: 'Account Settings', what: 'Your name, phone, business type, currency and password.' },
   { id: 'payment-management', label: 'Manage Subscription', what: 'See your plan and pay for Starter or Business by M-Pesa (a prompt on your phone) or card.' },
 ];
