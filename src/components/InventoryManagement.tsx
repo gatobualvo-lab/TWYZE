@@ -1,6 +1,6 @@
 import { getAccountCurrency } from '../utils/accountCurrency';
 import React, { useState, useEffect } from 'react';
-import { Package, Plus, Pencil, Trash2, AlertTriangle, TrendingDown, Search, Receipt, X, Palette, Image as ImageIcon, Briefcase, Tag, PackagePlus } from 'lucide-react';
+import { Package, Plus, Pencil, Trash2, AlertTriangle, TrendingDown, Search, Receipt, X, Palette, Image as ImageIcon, Briefcase, Tag, PackagePlus, ScanLine } from 'lucide-react';
 import { supabase } from '../utils/supabase';
 import LoadingScreen from './LoadingScreen';
 import toast from 'react-hot-toast';
@@ -136,6 +136,7 @@ const InventoryManagement: React.FC = () => {
   });
 
   const [showCameraScan, setShowCameraScan] = useState(false);
+  const [showListScan, setShowListScan] = useState(false);
   const { errors, fail, field, formRef } = useFormErrors<'product_name' | 'selling_price'>();
   const [uploadingImage, setUploadingImage] = useState(false);
   const [colorInput, setColorInput] = useState('');
@@ -477,6 +478,24 @@ const InventoryManagement: React.FC = () => {
     setRestockHistory([]);
   };
 
+  /** Scanning in the list jumps straight to the common next step: restock an
+   *  item you already have, or create one on the spot if it's new. */
+  const handleListScan = (code: string) => {
+    setShowListScan(false);
+    const value = code.trim();
+    if (!value) return;
+    const match = items.find(i => i.item_type !== 'service' && (i.barcode === value || i.sku === value));
+    if (match) {
+      toast.success(`Found ${match.product_name}`);
+      startRestock(match);
+    } else {
+      toast.error(`No product with barcode or SKU "${value}". Add it as a new item.`);
+      resetForm();
+      setFormData(prev => ({ ...prev, barcode: value }));
+      setShowAddForm(true);
+    }
+  };
+
   const handleRestock = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!restockItem) return;
@@ -614,15 +633,29 @@ const InventoryManagement: React.FC = () => {
 
         {/* Filters */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-              placeholder="Search items..."
-            />
+          <div className="flex gap-2">
+            <div className="relative flex-1 min-w-0">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') handleListScan(searchTerm); }}
+                className="pl-10 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                placeholder="Search, or scan with a barcode reader..."
+              />
+            </div>
+            {isCameraScanSupported() && has('barcode-camera') && (
+              <button
+                type="button"
+                onClick={() => setShowListScan(true)}
+                title="Scan a barcode"
+                aria-label="Scan a barcode"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 flex-shrink-0"
+              >
+                <ScanLine className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
           <div className="flex gap-2">
@@ -1182,6 +1215,13 @@ const InventoryManagement: React.FC = () => {
             setShowCameraScan(false);
           }}
           onClose={() => setShowCameraScan(false)}
+        />
+      )}
+
+      {showListScan && (
+        <CameraBarcodeScanner
+          onDetected={handleListScan}
+          onClose={() => setShowListScan(false)}
         />
       )}
 
