@@ -21,19 +21,17 @@ jobs:
 
       - run: npm ci
 
-      # Typecheck and lint are NOT hard gates yet — this codebase currently
-      # has a real backlog of pre-existing errors/warnings (domain types in
-      # src/types/index.ts drifting from the actual nullable DB schema,
-      # mostly) that predates this workflow. Blocking merges on them right
-      # now would make CI permanently red on day one and get ignored.
-      # continue-on-error surfaces the counts as a visible warning on every
-      # run without blocking anything, so the backlog is trackable — once
-      # it's paid down to zero, remove continue-on-error here to make these
-      # real gates.
-      - name: Typecheck (informational until the pre-existing backlog is cleared)
+      - name: Typecheck
         run: npm run typecheck
-        continue-on-error: true
 
+      # Lint is NOT a hard gate yet — this codebase currently has a real
+      # backlog of pre-existing errors (mostly @typescript-eslint/no-explicit-any
+      # in service files, plus a few no-irregular-whitespace/no-control-regex
+      # hits) that predates this workflow. Blocking merges on them right now
+      # would make CI permanently red and get ignored. continue-on-error
+      # surfaces the count as a visible warning on every run without blocking
+      # anything, so the backlog is trackable — once it's paid down to zero,
+      # remove continue-on-error here to make this a real gate too.
       - name: Lint (informational until the pre-existing backlog is cleared)
         run: npm run lint
         continue-on-error: true

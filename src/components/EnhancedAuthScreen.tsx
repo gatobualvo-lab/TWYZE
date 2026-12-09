@@ -21,7 +21,6 @@ interface FormData {
   name: string;
   email: string;
   password: string;
-  confirmPassword: string;
   businessCategory: string;
   referralSource: string;
   currency: string;
@@ -52,7 +51,6 @@ const EnhancedAuthScreen: React.FC = () => {
     name: '',
     email: '',
     password: '',
-    confirmPassword: '',
     businessCategory: '',
     referralSource: '',
     currency: DEFAULT_CURRENCY,
@@ -92,7 +90,6 @@ const EnhancedAuthScreen: React.FC = () => {
     if (!formData.name.trim()) return 'Full name is required';
     if (!EMAIL_REGEX.test(formData.email.trim())) return 'Please enter a valid email address';
     if (formData.password.length < MIN_PASSWORD_LENGTH) return `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
-    if (formData.password !== formData.confirmPassword) return 'Passwords do not match';
     return null;
   };
 
@@ -179,7 +176,7 @@ const EnhancedAuthScreen: React.FC = () => {
       if (!data.session) {
         trackEvent('user_signed_up', { needs_confirmation: true });
         trackEvent('signup_check_email_shown');
-        setFormData(prev => ({ ...prev, password: '', confirmPassword: '' }));
+        setFormData(prev => ({ ...prev, password: '' }));
         setPendingEmail(email);
         return;
       }
@@ -536,28 +533,6 @@ const EnhancedAuthScreen: React.FC = () => {
                   </p>
                 )}
               </div>
-
-              {!isLogin && (
-                <div>
-                  <label htmlFor="auth-confirm-password" className="block text-sm font-medium text-gray-700 mb-1.5">Confirm password</label>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
-                    <input
-                      id="auth-confirm-password"
-                      type={showPassword ? 'text' : 'password'}
-                      autoComplete="new-password"
-                      value={formData.confirmPassword}
-                      onChange={e => handleInputChange('confirmPassword', e.target.value)}
-                      className="pl-10 w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      placeholder="Re-enter your password"
-                      disabled={isSubmitting}
-                    />
-                  </div>
-                  {formData.confirmPassword.length > 0 && formData.confirmPassword !== formData.password && (
-                    <p role="alert" className="mt-1.5 text-xs text-red-600">Passwords do not match</p>
-                  )}
-                </div>
-              )}
             </>
           )}
 
