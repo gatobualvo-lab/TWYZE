@@ -2,12 +2,12 @@ import React from 'react';
 import LegalPageLayout from './LegalPageLayout';
 
 const TermsOfService: React.FC = () => (
-  <LegalPageLayout title="Terms of Service" lastUpdated="August 20, 2026">
+  <LegalPageLayout title="Terms of Service" lastUpdated="December 18, 2026">
     <p>
-      These Terms of Service ("Terms") govern your use of TrackWyze, a business management platform operated by
-      [Company Legal Name], a company registered in Kenya under registration number [Registration Number], with its
-      registered address at [Physical Address] ("TrackWyze", "we", "us"). By creating an account or using TrackWyze,
-      you agree to these Terms.
+      These Terms of Service ("Terms") govern your use of TrackWyze ("we", "us"), a business management platform
+      currently operated as an unregistered sole proprietorship based in Kenya. If TrackWyze incorporates as a
+      registered company, this section will be updated with the company's legal name, registration number, and
+      registered address. By creating an account or using TrackWyze, you agree to these Terms.
     </p>
 
     <h2>1. What TrackWyze is</h2>
@@ -99,8 +99,8 @@ const TermsOfService: React.FC = () => (
       You may stop using TrackWyze at any time. We may suspend or terminate accounts that violate these Terms or the
       acceptable use section above. We may also suspend or discontinue all or part of the Service, or any test
       account or environment, at any time during the free testing phase described in Section 2, with notice where
-      practical. On termination, we'll retain your data for a reasonable period in case you wish to export it or
-      reactivate, then delete it in line with our data retention practices [specify retention period].
+      practical. On termination, we'll retain your data for 90 days in case you wish to export it or reactivate,
+      then delete it.
     </p>
 
     <h2>9. Disclaimers and limitation of liability</h2>
@@ -112,11 +112,11 @@ const TermsOfService: React.FC = () => (
       see the AI-specific notes in our Privacy Policy.
     </p>
     <p>
-      To the maximum extent permitted by Kenyan law, [Company Legal Name]'s total liability for any claim relating
-      to TrackWyze is limited to the total amount you paid us in the 12 months before the claim arose. For as long
-      as TrackWyze remains free to use as described in Section 2, this means [Company Legal Name] bears no monetary
-      liability to you under this clause. Nothing in these Terms limits liability where doing so would be unlawful
-      — for example, liability for fraud, or for death or personal injury caused by negligence.
+      To the maximum extent permitted by Kenyan law, TrackWyze's total liability for any claim relating to
+      TrackWyze is limited to the total amount you paid us in the 12 months before the claim arose. For as long
+      as TrackWyze remains free to use as described in Section 2, this means TrackWyze bears no monetary liability
+      to you under this clause. Nothing in these Terms limits liability where doing so would be unlawful — for
+      example, liability for fraud, or for death or personal injury caused by negligence.
     </p>
 
     <h2>10. Changes to these Terms</h2>
@@ -127,7 +127,8 @@ const TermsOfService: React.FC = () => (
 
     <h2>11. Contact</h2>
     <p>
-      Questions about these Terms: [support email]. Governing law: these Terms are governed by the laws of Kenya.
+      Questions about these Terms: <a href="mailto:support@trackwyze.com">support@trackwyze.com</a>. Governing law:
+      these Terms are governed by the laws of Kenya.
     </p>
   </LegalPageLayout>
 );
