@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, AlertTriangle } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { usePageMeta } from '../../utils/pageMeta';
 
 const LegalPageLayout: React.FC<{ title: string; lastUpdated: string; children: React.ReactNode }> = ({ title, lastUpdated, children }) => {
@@ -17,15 +17,6 @@ const LegalPageLayout: React.FC<{ title: string; lastUpdated: string; children: 
         >
           <ArrowLeft className="w-4 h-4" /> Back to TrackWyze
         </button>
-
-        <div className="flex items-start gap-3 mb-6 p-4 rounded-xl bg-amber-50 border border-amber-100 text-amber-800 text-sm">
-          <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" />
-          <p>
-            <strong>Draft document.</strong> This is a starting point generated for TrackWyze, not a document reviewed by a lawyer.
-            Fields in <span className="font-mono bg-amber-100 px-1 rounded">[brackets]</span> need to be filled in with your
-            actual business/legal details, and the whole document should be reviewed by a qualified lawyer before you rely on it or publish it.
-          </p>
-        </div>
 
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 sm:p-10">
           <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
