@@ -9,20 +9,23 @@
          does not jump when they arrive. -->
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The landing page's hero dashboard screenshot is the LCP element on /landing; preloaded so it
+         doesn't wait behind the JS bundle to start downloading. -->
+    <link rel="preload" href="/screenshots/dashboard-hero.png" as="image" fetchpriority="high" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0f1b2d" />
     <meta name="description" content="Track sales, stock, expenses and profit in one simple app. Invoices, receipts and M-Pesa payments. Free first month, then a Free plan or from KES 500." />
     <meta name="keywords" content="business management software Kenya, sales tracking app, inventory management software, POS system Kenya, shop management app, stock control software, invoice and receipt maker, expense tracker, profit tracking, small business software Kenya, M-Pesa business app, duka management app, accounting software for small business" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="author" content="Trackwyze" />
+    <meta name="author" content="TrackWyze" />
     <meta name="geo.region" content="KE" />
     <meta name="geo.placename" content="Kenya" />
     
     <!-- PWA Meta Tags -->
-    <meta name="application-name" content="Trackwyze" />
+    <meta name="application-name" content="TrackWyze" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Trackwyze" />
+    <meta name="apple-mobile-web-app-title" content="TrackWyze" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
@@ -43,18 +46,18 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_KE" />
-    <meta property="og:title" content="Trackwyze: Business Management Software for Shops in Kenya" />
+    <meta property="og:title" content="TrackWyze: Business Management Software for Shops in Kenya" />
     <meta property="og:description" content="Track sales, stock, expenses and profit in one simple app. Invoices, receipts and M-Pesa payments. Free first month." />
-    <meta property="og:site_name" content="Trackwyze" />
+    <meta property="og:site_name" content="TrackWyze" />
     <meta property="og:url" content="https://trackwyze.com" />
     <meta property="og:image" content="https://trackwyze.com/logo/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Trackwyze dashboard showing sales, profit and expenses" />
+    <meta property="og:image:alt" content="TrackWyze dashboard showing sales, profit and expenses" />
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Trackwyze: Business Management Software for Shops in Kenya" />
+    <meta name="twitter:title" content="TrackWyze: Business Management Software for Shops in Kenya" />
     <meta name="twitter:description" content="Track sales, stock, expenses and profit in one simple app. Invoices, receipts and M-Pesa payments. Free first month." />
     <meta name="twitter:image" content="https://trackwyze.com/logo/og-image.jpg" />
 
@@ -69,7 +72,7 @@
           {
             "@type": "Organization",
             "@id": "https://trackwyze.com/#organization",
-            "name": "Trackwyze",
+            "name": "TrackWyze",
             "url": "https://trackwyze.com",
             "logo": "https://trackwyze.com/icons/apple-touch-icon.png",
             "areaServed": "KE",
@@ -88,7 +91,7 @@
             "@type": "WebSite",
             "@id": "https://trackwyze.com/#website",
             "url": "https://trackwyze.com",
-            "name": "Trackwyze",
+            "name": "TrackWyze",
             "inLanguage": "en-KE",
             "publisher": {
               "@id": "https://trackwyze.com/#organization"
@@ -96,7 +99,7 @@
           },
           {
             "@type": "SoftwareApplication",
-            "name": "Trackwyze",
+            "name": "TrackWyze",
             "url": "https://trackwyze.com",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, Android, Windows",
@@ -110,19 +113,25 @@
                 "@type": "Offer",
                 "name": "Free",
                 "price": "0",
-                "priceCurrency": "KES"
+                "priceCurrency": "KES",
+                "url": "https://trackwyze.com/landing#pricing",
+                "availability": "https://schema.org/InStock"
               },
               {
                 "@type": "Offer",
                 "name": "Starter",
                 "price": "500",
-                "priceCurrency": "KES"
+                "priceCurrency": "KES",
+                "url": "https://trackwyze.com/landing#pricing",
+                "availability": "https://schema.org/InStock"
               },
               {
                 "@type": "Offer",
                 "name": "Business",
                 "price": "1000",
-                "priceCurrency": "KES"
+                "priceCurrency": "KES",
+                "url": "https://trackwyze.com/landing#pricing",
+                "availability": "https://schema.org/InStock"
               }
             ]
           }
@@ -130,14 +139,14 @@
       }
     </script>
 
-    <title>Trackwyze: Business Management Software for Shops in Kenya</title>
+    <title>TrackWyze: Business Management Software for Shops in Kenya</title>
   </head>
   <body>
     <div id="root"></div>
     <noscript>
-      <h1>Trackwyze: business management software for shops and small businesses in Kenya</h1>
+      <h1>TrackWyze: business management software for shops and small businesses in Kenya</h1>
       <p>Track sales, stock, expenses, customers and suppliers, create invoices, quotations and receipts, and see your real profit. Pay for your plan with M-Pesa. Your first month is free, then use the Free plan or choose Starter (KES 500 a month) or Business (KES 1,000 a month).</p>
-      <p>Trackwyze needs JavaScript to run. Please turn it on in your browser.</p>
+      <p>TrackWyze needs JavaScript to run. Please turn it on in your browser.</p>
       <p><a href="/landing">Features and pricing</a> · <a href="/help">Help Center</a> · <a href="/login">Log in</a></p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

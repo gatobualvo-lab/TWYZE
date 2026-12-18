@@ -130,8 +130,8 @@ const CATEGORIES: FaqCategory[] = [
 const HelpCenter: React.FC = () => {
   const navigate = useNavigate();
   usePageMeta({
-    title: 'Help Center: How to Use Trackwyze',
-    description: 'Step-by-step answers on recording sales, managing stock, creating invoices, paying with M-Pesa and choosing a Trackwyze plan.',
+    title: 'Help Center: How to Use TrackWyze',
+    description: 'Step-by-step answers on recording sales, managing stock, creating invoices, paying with M-Pesa and choosing a TrackWyze plan.',
     path: '/help',
   });
   const [query, setQuery] = useState('');

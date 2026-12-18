@@ -37,7 +37,7 @@ async function fillAccountStep() {
 
 async function fillBusinessStep(age: string) {
   await userEvent.selectOptions(screen.getByLabelText('What kind of business is it?'), 'retail');
-  const referral = screen.getByLabelText('How did you hear about Trackwyze?') as HTMLSelectElement;
+  const referral = screen.getByLabelText('How did you hear about TrackWyze?') as HTMLSelectElement;
   await userEvent.selectOptions(referral, referral.options[1].value);
   await userEvent.click(screen.getByLabelText(age));
 }
@@ -111,7 +111,7 @@ describe('signup', () => {
     await fillAccountStep();
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await userEvent.selectOptions(screen.getByLabelText('What kind of business is it?'), 'retail');
-    const referral = screen.getByLabelText('How did you hear about Trackwyze?') as HTMLSelectElement;
+    const referral = screen.getByLabelText('How did you hear about TrackWyze?') as HTMLSelectElement;
     await userEvent.selectOptions(referral, referral.options[1].value);
     await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Please tick your age group');
@@ -124,7 +124,7 @@ describe('signup', () => {
     await fillAccountStep();
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await userEvent.selectOptions(screen.getByLabelText('What kind of business is it?'), 'retail');
-    const referral = screen.getByLabelText('How did you hear about Trackwyze?') as HTMLSelectElement;
+    const referral = screen.getByLabelText('How did you hear about TrackWyze?') as HTMLSelectElement;
     await userEvent.selectOptions(referral, referral.options[1].value);
     await userEvent.click(screen.getByLabelText('25 to 34'));
     await userEvent.click(screen.getByLabelText(/I agree to the/));

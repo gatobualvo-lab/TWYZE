@@ -18,7 +18,7 @@ export const AGE_GROUPS: AgeGroupOption[] = [
 
 export const MINIMUM_AGE = 18;
 
-export const UNDER_AGE_MESSAGE = `Trackwyze is for people aged ${MINIMUM_AGE} and above, so we can't create an account for you. Please ask a parent or guardian to run the business account.`;
+export const UNDER_AGE_MESSAGE = `TrackWyze is for people aged ${MINIMUM_AGE} and above, so we can't create an account for you. Please ask a parent or guardian to run the business account.`;
 
 /** True when the chosen age group may sign up. An empty or unknown choice is not allowed. */
 export function isAllowedAgeGroup(value: string): boolean {

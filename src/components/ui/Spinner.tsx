@@ -17,7 +17,7 @@ interface SpinnerProps {
 }
 
 /**
- * Trackwyze's loading indicator: a faint track, a rounded arc that eases around it
+ * TrackWyze's loading indicator: a faint track, a rounded arc that eases around it
  * (fast through the middle, slower at the ends, so it feels like it has weight),
  * and a small saffron "comet" chasing the arc. Size it with w-/h- classes.
  */

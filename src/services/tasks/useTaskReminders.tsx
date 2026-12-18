@@ -33,7 +33,7 @@ function writeSeen(seen: Record<string, string>) {
 }
 
 /**
- * Raises ONE pop-up (and a system notification when allowed) when task reminders come due while Trackwyze is
+ * Raises ONE pop-up (and a system notification when allowed) when task reminders come due while TrackWyze is
  * open. The pop-up can be closed, lists up to three reminders with a tick-off button each, and links to the
  * Tasks page. Reminders that came due while the app was closed show on opening, together, not one by one.
  */
@@ -78,7 +78,7 @@ export function useTaskReminders(enabled = true, onOpenTasks?: () => void): void
 
           if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
             try {
-              new Notification('Trackwyze reminder', { body: task.title, tag: `task-${task.id}` });
+              new Notification('TrackWyze reminder', { body: task.title, tag: `task-${task.id}` });
             } catch {
               // Some mobile browsers only allow notifications from a service worker.
             }

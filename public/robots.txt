@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /landing
-Allow: /login
 Allow: /terms
 Allow: /privacy
 Allow: /refund
@@ -8,6 +7,11 @@ Allow: /help
 Disallow: /app
 Disallow: /account
 Disallow: /payment-management
+Disallow: /integrations
 Disallow: /admin
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /unsubscribe
 
 Sitemap: https://trackwyze.com/sitemap.xml

@@ -36,7 +36,7 @@ export const REFERRAL_SOURCES: { value: ReferralSource; label: string }[] = [
   { value: 'friend_referral', label: 'A friend or colleague' },
   { value: 'search_engine', label: 'Google / online search' },
   { value: 'radio_tv', label: 'Radio or TV' },
-  { value: 'agent_representative', label: 'A Trackwyze agent/representative' },
+  { value: 'agent_representative', label: 'A TrackWyze agent/representative' },
   { value: 'other', label: 'Other' },
 ];
 

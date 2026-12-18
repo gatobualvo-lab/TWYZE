@@ -1,4 +1,4 @@
-// Which kind of device and shell Trackwyze is running in, so behaviour that genuinely
+// Which kind of device and shell TrackWyze is running in, so behaviour that genuinely
 // differs (keyboard shortcut symbols, install steps, Bluetooth) can be chosen in one place.
 
 export type PlatformName = 'ios' | 'android' | 'windows' | 'mac' | 'linux' | 'other';
@@ -32,7 +32,7 @@ export function shortcutModifierLabel(platform: PlatformName = detectPlatform())
   return isApplePlatform(platform) ? '⌘' : 'Ctrl';
 }
 
-/** True inside the Trackwyze desktop (Electron) app rather than a browser. */
+/** True inside the TrackWyze desktop (Electron) app rather than a browser. */
 export function isDesktopApp(): boolean {
   return typeof window !== 'undefined' && (window as { trackwyze?: { isDesktop?: boolean } }).trackwyze?.isDesktop === true;
 }

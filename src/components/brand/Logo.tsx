@@ -1,6 +1,6 @@
 import React from 'react';
 
-// The Trackwyze logo, drawn from the brand files (primary logo + variations):
+// The TrackWyze logo, drawn from the brand files (primary logo + variations):
 // a rounded tile holding a rising zig-zag trend line, with an amber dot at the
 // peak. The wordmark is "Track" + "Wyze" in Sora Bold, tightly tracked.
 

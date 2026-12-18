@@ -1,0 +1,13 @@
+# TrackWyze
+
+> TrackWyze is business management and point-of-sale software for shops and small businesses in Kenya. It records sales, tracks inventory, manages expenses, customers and suppliers, and creates invoices, quotations and receipts, with M-Pesa payments built in.
+
+TrackWyze runs in the browser on desktop, tablet and phone, and stays in sync across devices. The first month is free with every feature; after that, businesses can stay on the Free plan or choose Starter (KES 500/month) or Business (KES 1,000/month).
+
+## Pages
+
+- [TrackWyze](https://trackwyze.com/landing): Features, pricing, and how TrackWyze works for Kenyan shops and small businesses.
+- [Help Center](https://trackwyze.com/help): Step-by-step answers on recording sales, managing stock, creating invoices, and paying with M-Pesa.
+- [Terms of Service](https://trackwyze.com/terms)
+- [Privacy Policy](https://trackwyze.com/privacy)
+- [Refund Policy](https://trackwyze.com/refund)

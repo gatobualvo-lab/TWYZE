@@ -40,8 +40,8 @@ type SignupStep = 1 | 2;
 
 const EnhancedAuthScreen: React.FC = () => {
   usePageMeta({
-    title: 'Log in or Create a Free Account | Trackwyze',
-    description: 'Log in to Trackwyze, or create your account and get your first month free. Track sales, stock, expenses and profit for your business.',
+    title: 'Log in or Create a Free Account | TrackWyze',
+    description: 'Log in to TrackWyze, or create your account and get your first month free. Track sales, stock, expenses and profit for your business.',
     path: '/login',
   });
   const navigate = useNavigate();
@@ -97,7 +97,7 @@ const EnhancedAuthScreen: React.FC = () => {
     const accountError = validateAccountStep();
     if (accountError) return accountError;
     if (!formData.businessCategory) return 'Please select your business type';
-    if (!formData.referralSource) return 'Please tell us how you heard about Trackwyze';
+    if (!formData.referralSource) return 'Please tell us how you heard about TrackWyze';
     if (!formData.ageGroup) return 'Please tick your age group';
     if (!isAllowedAgeGroup(formData.ageGroup)) return UNDER_AGE_MESSAGE;
     if (!formData.acceptedTerms) return 'Please agree to the Terms of Service and Privacy Policy';
@@ -182,7 +182,7 @@ const EnhancedAuthScreen: React.FC = () => {
       }
 
       // Email confirmation disabled - user is logged in immediately.
-      toast.success('Welcome to Trackwyze!');
+      toast.success('Welcome to TrackWyze!');
       if (formData.emailOptIn) sendWelcomeEmail(); // only to people who ticked the box
       trackEvent('user_signed_up', { needs_confirmation: false });
       navigate('/app', { replace: true });
@@ -570,7 +570,7 @@ const EnhancedAuthScreen: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="signup-referral" className="block text-sm font-medium text-gray-700 mb-1.5">How did you hear about Trackwyze?</label>
+                <label htmlFor="signup-referral" className="block text-sm font-medium text-gray-700 mb-1.5">How did you hear about TrackWyze?</label>
                 <select
                   id="signup-referral"
                   value={formData.referralSource}

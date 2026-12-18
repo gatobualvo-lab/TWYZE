@@ -31,8 +31,8 @@ const scrollToId = (id: string) => {
 // Real screenshots from the live app (captured from a demo account, not
 // hand-coded mockup data) — framed in a lightweight browser-chrome card so
 // they read as "this is what's actually in your browser."
-const ScreenshotCard: React.FC<{ src: string; alt: string; label: string; width: number; height: number; maxWidth?: string }> = ({
-  src, alt, label, width, height, maxWidth = 'max-w-xl',
+const ScreenshotCard: React.FC<{ src: string; alt: string; label: string; width: number; height: number; maxWidth?: string; eager?: boolean }> = ({
+  src, alt, label, width, height, maxWidth = 'max-w-xl', eager = false,
 }) => (
   <div className={`relative w-full ${maxWidth} mx-auto`}>
     <div className="absolute -inset-4 bg-gradient-to-tr from-blue-300/50 via-blue-100/40 to-accent-200/50 blur-2xl rounded-3xl" />
@@ -43,25 +43,37 @@ const ScreenshotCard: React.FC<{ src: string; alt: string; label: string; width:
         <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
         <div className="ml-3 text-xs font-medium text-gray-500">{label}</div>
       </div>
-      <img src={src} alt={alt} width={width} height={height} className="w-full h-auto block" loading="lazy" />
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        className="w-full h-auto block"
+        loading={eager ? 'eager' : 'lazy'}
+        // @types/react 18 only knows the camelCase `fetchPriority`, which React 18's runtime doesn't
+        // forward to the DOM (that only landed in React 19) — the lowercase attribute below is what
+        // browsers actually read, so it needs this cast to reach the DOM at all.
+        {...({ fetchpriority: eager ? 'high' : undefined } as unknown as React.ImgHTMLAttributes<HTMLImageElement>)}
+      />
     </div>
   </div>
 );
 
-const DashboardMockup: React.FC = () => (
+const DashboardMockup: React.FC<{ eager?: boolean }> = ({ eager = false }) => (
   <ScreenshotCard
     src="/screenshots/dashboard-hero.png"
     alt="TrackWyze dashboard showing today's sales, weekly and monthly profit, expenses, business health score, and a 30-day sales trend"
     label="trackwyze.com / dashboard"
     width={1752}
     height={879}
+    eager={eager}
   />
 );
 
 const NAV_LINKS = [
   { id: 'features', label: 'Features' },
   { id: 'pricing', label: 'Pricing' },
-  { id: 'trust', label: 'Why Trackwyze' },
+  { id: 'trust', label: 'Why TrackWyze' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -69,7 +81,7 @@ const LandingPage: React.FC = () => {
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   usePageMeta({
-    title: 'Trackwyze: Business Management Software for Shops in Kenya',
+    title: 'TrackWyze: Business Management Software for Shops in Kenya',
     description:
       'Track sales, stock, expenses and profit in one simple app. Invoices, receipts and M-Pesa payments. Free first month, then a Free plan or from KES 500.',
     path: '/landing',
@@ -200,7 +212,7 @@ const LandingPage: React.FC = () => {
             </div>
 
             <div className="order-first lg:order-last">
-              <DashboardMockup />
+              <DashboardMockup eager />
             </div>
           </div>
         </div>
@@ -345,7 +357,7 @@ const LandingPage: React.FC = () => {
               Sales and stock software for every kind of business
             </h2>
             <p className="mt-3 text-lg text-gray-600">
-              Whether you sell from a shop, from Instagram or from a van, Trackwyze shows what you earn and what you keep.
+              Whether you sell from a shop, from Instagram or from a van, TrackWyze shows what you earn and what you keep.
             </p>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -426,13 +438,13 @@ const LandingPage: React.FC = () => {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-sm text-blue-600 font-semibold tracking-wider uppercase">
-                Why Trackwyze
+                Why TrackWyze
               </h2>
               <p className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900">
                 Built for small and growing businesses
               </p>
               <p className="mt-4 text-lg text-gray-600 leading-relaxed">
-                Stop juggling spreadsheets and receipts. Trackwyze replaces them with one honest
+                Stop juggling spreadsheets and receipts. TrackWyze replaces them with one honest
                 view of your sales, costs and profit &mdash; so you always know where your money is going.
               </p>
 
@@ -495,10 +507,10 @@ const LandingPage: React.FC = () => {
       <section className="py-16 bg-gray-50 border-y border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">
-            Access Trackwyze from any device
+            Access TrackWyze from any device
           </h2>
           <p className="mt-3 text-lg text-gray-600">
-            Desktop, tablet or mobile &mdash; Trackwyze runs in your browser and stays in sync on every screen.
+            Desktop, tablet or mobile &mdash; TrackWyze runs in your browser and stays in sync on every screen.
           </p>
         </div>
       </section>
@@ -551,7 +563,7 @@ const LandingPage: React.FC = () => {
                 </li>
                 <li>
                   <button onClick={() => scrollToId('trust')} className="hover:text-white transition">
-                    Why Trackwyze
+                    Why TrackWyze
                   </button>
                 </li>
               </ul>
@@ -586,7 +598,7 @@ const LandingPage: React.FC = () => {
 
           <div className="mt-12 pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-sm text-gray-500">
-              &copy; {new Date().getFullYear()} Trackwyze. All rights reserved.
+              &copy; {new Date().getFullYear()} TrackWyze. All rights reserved.
             </p>
             <div className="flex items-center gap-5 text-sm text-gray-500">
               <button onClick={() => navigate('/terms')} className="hover:text-white transition">Terms</button>

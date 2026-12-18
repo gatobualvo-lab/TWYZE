@@ -12,12 +12,12 @@ export interface Faq {
 
 export const LANDING_FAQS: Faq[] = [
   {
-    question: 'What is Trackwyze?',
+    question: 'What is TrackWyze?',
     answer:
-      'Trackwyze is business management software for shops and small businesses in Kenya. You record sales, track stock, manage expenses, customers, suppliers and deliveries, create invoices, quotations and receipts, and see your real profit, all in one place.',
+      'TrackWyze is business management software for shops and small businesses in Kenya. You record sales, track stock, manage expenses, customers, suppliers and deliveries, create invoices, quotations and receipts, and see your real profit, all in one place.',
   },
   {
-    question: 'How much does Trackwyze cost?',
+    question: 'How much does TrackWyze cost?',
     answer: `Your first month is free with every feature. After that you can keep using the Free plan for as long as you like, or choose Starter at ${kes(TIER_PRICES.starter)} a month or Business at ${kes(TIER_PRICES.business)} a month. No credit card is needed to start.`,
   },
   {
@@ -25,14 +25,14 @@ export const LANDING_FAQS: Faq[] = [
     answer: `The Free plan is free forever and includes up to ${FREE_LIMITS.salesPerMonth} sales a month, ${FREE_LIMITS.products} products and ${FREE_LIMITS.customers} customers for one user, with receipts, invoices and quotations, and expense tracking.`,
   },
   {
-    question: 'Can I pay for Trackwyze with M-Pesa?',
+    question: 'Can I pay for TrackWyze with M-Pesa?',
     answer:
-      'Yes. Choose a plan and Trackwyze sends an M-Pesa payment request (STK push) to your phone. You enter your PIN and your plan is activated. You can also pay by card or send proof of payment manually.',
+      'Yes. Choose a plan and TrackWyze sends an M-Pesa payment request (STK push) to your phone. You enter your PIN and your plan is activated. You can also pay by card or send proof of payment manually.',
   },
   {
-    question: 'Does Trackwyze work on my phone?',
+    question: 'Does TrackWyze work on my phone?',
     answer:
-      'Yes. Trackwyze runs in your browser on a phone, tablet or computer, stays in sync across them, and can be installed on your phone like an app.',
+      'Yes. TrackWyze runs in your browser on a phone, tablet or computer, stays in sync across them, and can be installed on your phone like an app.',
   },
   {
     question: 'Can I send invoices and receipts to my customers on WhatsApp?',

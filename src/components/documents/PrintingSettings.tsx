@@ -24,7 +24,7 @@ const PAPER_OPTIONS: Array<{ value: ReceiptPaper; label: string }> = [
 
 const TEST_PAGE = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Test print</title>
 <style>body{font-family:Segoe UI,Tahoma,sans-serif;padding:16px;color:#222}h1{font-size:16px;margin:0 0 6px}p{font-size:12px;margin:2px 0}</style></head>
-<body><h1>Trackwyze test print</h1><p>If you can read this, your printer is connected.</p><p>${new Date().toLocaleString()}</p></body></html>`;
+<body><h1>TrackWyze test print</h1><p>If you can read this, your printer is connected.</p><p>${new Date().toLocaleString()}</p></body></html>`;
 
 const PrintingSettings: React.FC<PrintingSettingsProps> = ({ isDark }) => {
   const [prefs, setPrefs] = useState<PrintPrefs>(getPrintPrefs());
@@ -62,7 +62,7 @@ const PrintingSettings: React.FC<PrintingSettingsProps> = ({ isDark }) => {
       try {
         const cols = prefs.receiptPaper === 'thermal80' ? 48 : 32;
         const bytes = new EscPosBuilder()
-          .align('center').bold(true).line('Trackwyze test print').bold(false)
+          .align('center').bold(true).line('TrackWyze test print').bold(false)
           .line('Your printer is connected.')
           .line(new Date().toLocaleString())
           .rule(cols)
@@ -121,7 +121,7 @@ const PrintingSettings: React.FC<PrintingSettingsProps> = ({ isDark }) => {
           </>
         ) : (
           <p className={`text-sm rounded-lg p-3 ${isDark ? 'bg-slate-700 text-gray-300' : 'bg-blue-50 text-blue-900'}`}>
-            In the browser, Print opens your device's print window where you choose the printer. The Trackwyze Windows desktop app can also print straight to a printer without that window.
+            In the browser, Print opens your device's print window where you choose the printer. The TrackWyze Windows desktop app can also print straight to a printer without that window.
           </p>
         )}
 

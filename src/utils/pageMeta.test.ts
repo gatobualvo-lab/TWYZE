@@ -11,12 +11,12 @@ beforeEach(() => {
 
 describe('applyPageMeta', () => {
   it('sets the title, description, address and sharing details', () => {
-    applyPageMeta({ title: 'Help Center | Trackwyze', description: 'Answers about Trackwyze.', path: '/help' });
-    expect(document.title).toBe('Help Center | Trackwyze');
-    expect(meta('meta[name="description"]')).toBe('Answers about Trackwyze.');
-    expect(meta('meta[property="og:title"]')).toBe('Help Center | Trackwyze');
+    applyPageMeta({ title: 'Help Center | TrackWyze', description: 'Answers about TrackWyze.', path: '/help' });
+    expect(document.title).toBe('Help Center | TrackWyze');
+    expect(meta('meta[name="description"]')).toBe('Answers about TrackWyze.');
+    expect(meta('meta[property="og:title"]')).toBe('Help Center | TrackWyze');
     expect(meta('meta[property="og:url"]')).toBe('https://trackwyze.com/help');
-    expect(meta('meta[name="twitter:description"]')).toBe('Answers about Trackwyze.');
+    expect(meta('meta[name="twitter:description"]')).toBe('Answers about TrackWyze.');
     expect(document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe('https://trackwyze.com/help');
   });
 

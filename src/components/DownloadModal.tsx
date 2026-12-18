@@ -16,7 +16,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
   const handleInstallClick = async () => {
     const { outcome } = await promptInstall();
     if (outcome === 'accepted') {
-      toast.success('Trackwyze installed successfully');
+      toast.success('TrackWyze installed successfully');
       onClose();
     } else if (outcome === 'unavailable') {
       toast('Tap your browser menu and choose "Install app" or "Add to Home screen"', {
@@ -38,7 +38,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
         <div className="bg-blue-600 p-4 flex justify-between items-center">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <Download className="w-5 h-5" />
-            Install Trackwyze
+            Install TrackWyze
           </h2>
           <button onClick={onClose} className="text-white hover:text-blue-200" aria-label="Close">
             <X className="w-5 h-5" />
@@ -51,13 +51,13 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
               <CheckCircle2 className="w-12 h-12 text-green-500 mx-auto mb-3" />
               <h3 className="text-lg font-semibold text-gray-800 mb-1">App already installed</h3>
               <p className="text-sm text-gray-600">
-                You're using the installed Trackwyze app. Enjoy the full-screen experience.
+                You're using the installed TrackWyze app. Enjoy the full-screen experience.
               </p>
             </div>
           ) : (
             <>
               <p className="text-sm text-gray-700 mb-4">
-                Install Trackwyze on your device for a faster, full-screen experience that works
+                Install TrackWyze on your device for a faster, full-screen experience that works
                 offline and launches from your home screen.
               </p>
 
@@ -74,7 +74,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
                         {platform === 'android' ? 'Install on Android' : 'Install on this device'}
                       </h3>
                       <p className="text-xs text-gray-600 mb-3">
-                        Tap install to add Trackwyze to your home screen.
+                        Tap install to add TrackWyze to your home screen.
                       </p>
                       <button
                         onClick={handleInstallClick}
@@ -129,7 +129,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
                       <span className="flex items-center justify-center w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs font-bold flex-shrink-0">
                         3
                       </span>
-                      <span>Tap "Add". Trackwyze will appear on your home screen.</span>
+                      <span>Tap "Add". TrackWyze will appear on your home screen.</span>
                     </li>
                   </ol>
                 </div>
@@ -138,7 +138,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
               {platform === 'unknown' && (
                 <div className="border border-gray-200 rounded-lg p-4 mb-4">
                   <p className="text-sm text-gray-700">
-                    Open Trackwyze in your mobile browser, then choose "Install app" or
+                    Open TrackWyze in your mobile browser, then choose "Install app" or
                     "Add to Home screen" from the browser menu.
                   </p>
                 </div>
@@ -146,7 +146,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
 
               <div className="bg-blue-50 border border-blue-100 rounded-lg p-3">
                 <p className="text-xs text-blue-900">
-                  Trackwyze is a Progressive Web App. Once installed it works like a native app
+                  TrackWyze is a Progressive Web App. Once installed it works like a native app
                   with offline support, fast launch, and home-screen access on Android and iOS.
                 </p>
               </div>

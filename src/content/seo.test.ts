@@ -64,8 +64,12 @@ describe('landing page content', () => {
 
 describe('sitemap', () => {
   it('lists the public pages the site wants found', () => {
-    for (const path of ['/landing', '/login', '/help', '/terms', '/privacy', '/refund']) {
+    for (const path of ['/landing', '/help', '/terms', '/privacy', '/refund']) {
       expect(sitemap).toContain(`<loc>https://trackwyze.com${path}</loc>`);
     }
+  });
+
+  it('does not list /login — it is boilerplate, not content to index', () => {
+    expect(sitemap).not.toContain('<loc>https://trackwyze.com/login</loc>');
   });
 });
