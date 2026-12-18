@@ -7,6 +7,9 @@ TrackWyze runs in the browser on desktop, tablet and phone, and stays in sync ac
 ## Pages
 
 - [TrackWyze](https://trackwyze.com/landing): Features, pricing, and how TrackWyze works for Kenyan shops and small businesses.
+- [Pricing](https://trackwyze.com/pricing): Plan prices (Free, Starter KES 500/month, Business KES 1,000/month) and how to pay by M-Pesa or card.
+- [POS System for Shops in Kenya](https://trackwyze.com/pos-system-kenya): How TrackWyze works as a point-of-sale system for Kenyan dukas and retail shops.
+- [Inventory Management for Kenyan Shops](https://trackwyze.com/inventory-management-kenya): Stock tracking, low-stock alerts and barcode lookup.
 - [Help Center](https://trackwyze.com/help): Step-by-step answers on recording sales, managing stock, creating invoices, and paying with M-Pesa.
 - [Terms of Service](https://trackwyze.com/terms)
 - [Privacy Policy](https://trackwyze.com/privacy)

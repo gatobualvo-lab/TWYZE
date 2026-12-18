@@ -64,7 +64,7 @@ describe('landing page content', () => {
 
 describe('sitemap', () => {
   it('lists the public pages the site wants found', () => {
-    for (const path of ['/landing', '/help', '/terms', '/privacy', '/refund']) {
+    for (const path of ['/landing', '/help', '/terms', '/privacy', '/refund', '/pricing', '/pos-system-kenya', '/inventory-management-kenya']) {
       expect(sitemap).toContain(`<loc>https://trackwyze.com${path}</loc>`);
     }
   });

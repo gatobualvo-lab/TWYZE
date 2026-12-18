@@ -4,6 +4,9 @@ Allow: /terms
 Allow: /privacy
 Allow: /refund
 Allow: /help
+Allow: /pricing
+Allow: /pos-system-kenya
+Allow: /inventory-management-kenya
 Disallow: /app
 Disallow: /account
 Disallow: /payment-management

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   BarChart3,
   Package,
@@ -583,9 +583,9 @@ const LandingPage: React.FC = () => {
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => navigate('/help')} className="hover:text-white transition">
+                  <Link to="/help" className="hover:text-white transition">
                     Help Center
-                  </button>
+                  </Link>
                 </li>
                 <li>
                   <a href="mailto:hello@trackwyze.app" className="hover:text-white transition">
@@ -601,9 +601,9 @@ const LandingPage: React.FC = () => {
               &copy; {new Date().getFullYear()} TrackWyze. All rights reserved.
             </p>
             <div className="flex items-center gap-5 text-sm text-gray-500">
-              <button onClick={() => navigate('/terms')} className="hover:text-white transition">Terms</button>
-              <button onClick={() => navigate('/privacy')} className="hover:text-white transition">Privacy</button>
-              <button onClick={() => navigate('/refund')} className="hover:text-white transition">Refunds</button>
+              <Link to="/terms" className="hover:text-white transition">Terms</Link>
+              <Link to="/privacy" className="hover:text-white transition">Privacy</Link>
+              <Link to="/refund" className="hover:text-white transition">Refunds</Link>
             </div>
             <p className="text-sm text-gray-500">Track Smart. Profit Wise.</p>
           </div>

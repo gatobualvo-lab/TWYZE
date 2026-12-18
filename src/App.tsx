@@ -19,6 +19,9 @@ const RefundPolicy = lazy(() => import('./components/legal/RefundPolicy'));
 const HelpCenter = lazy(() => import('./components/help/HelpCenter'));
 const UnsubscribePage = lazy(() => import('./components/UnsubscribePage'));
 const IntegrationCallbackPage = lazy(() => import('./pages/IntegrationCallbackPage'));
+const PricingPage = lazy(() => import('./pages/PricingPage'));
+const PosSystemKenyaPage = lazy(() => import('./pages/PosSystemKenyaPage'));
+const InventoryManagementKenyaPage = lazy(() => import('./pages/InventoryManagementKenyaPage'));
 
 const LazyFallback = () => <LoadingScreen variant="splash" />;
 
@@ -175,6 +178,18 @@ const App = () => {
             <Route
               path="/help"
               element={<HelpCenter />}
+            />
+            <Route
+              path="/pricing"
+              element={<PricingPage />}
+            />
+            <Route
+              path="/pos-system-kenya"
+              element={<PosSystemKenyaPage />}
+            />
+            <Route
+              path="/inventory-management-kenya"
+              element={<InventoryManagementKenyaPage />}
             />
             <Route
               path="/admin"
